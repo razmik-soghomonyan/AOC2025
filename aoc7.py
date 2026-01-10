@@ -41,13 +41,31 @@ def part1():
         for b in beams:
             tot += beams[b]
             
-        print(realities)
         return splits
 
            
 
 def part2():
-    pass
+    with open("aoc7.txt", "r") as f:
+        content = f.read().splitlines()
+        oncomming_rays = [1 if 'S' == x else 0 for x in content[0]]
+        outgoing_rays = [0 for _ in oncomming_rays]
+        rays = [[0 for _ in content[0]] for _ in content]
+        rays[0] = [1 if 'S' == x else 0 for x in content[0]]
+        for i, line in enumerate(content[1:], start=1):
+            for (j, ch) in enumerate(line):
+                if '.' == ch:
+                    rays[i][j] += rays[i-1][j]
+                elif '^' == ch:
+                    rays[i][j+1] += rays[i-1][j]
+                    rays[i][j-1] += rays[i-1][j]
+        
+        # max_digits = len(str(max(rays[-1])))
+        # for line in rays:
+        #     for num in line:
+        #         print(f"{num:^{max_digits+2}}", end="")
+        #     print()
+        return(sum(rays[-1]))
 
 
 if __name__ == "__main__":
