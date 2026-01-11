@@ -48,8 +48,6 @@ def part1():
 def part2():
     with open("aoc7.txt", "r") as f:
         content = f.read().splitlines()
-        oncomming_rays = [1 if 'S' == x else 0 for x in content[0]]
-        outgoing_rays = [0 for _ in oncomming_rays]
         rays = [[0 for _ in content[0]] for _ in content]
         rays[0] = [1 if 'S' == x else 0 for x in content[0]]
         for i, line in enumerate(content[1:], start=1):
